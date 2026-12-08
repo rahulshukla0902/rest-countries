@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+/* 1. Define semantic variables for Light & Dark Mode */
+:root {
+  --bg-main: hsl(0, 0%, 98%);       /* Very Light Gray */
+  --bg-element: hsl(0, 0%, 100%);   /* White */
+  --text-main: hsl(200, 15%, 8%);   /* Very Dark Blue */
+  --text-input: hsl(0, 0%, 52%);    /* Dark Gray */
+}
+
+.dark {
+  --bg-main: hsl(207, 26%, 17%);    /* Very Dark Blue */
+  --bg-element: hsl(209, 23%, 22%); /* Dark Blue */
+  --text-main: hsl(0, 0%, 100%);    /* White */
+  --text-input: hsl(0, 0%, 100%);   /* White */
+}
+
+/* 2. Register colors, fonts, and breakpoints in Tailwind */
+@theme {
+  --font-sans: "Nunito Sans", sans-serif;
+
+  --color-main: var(--bg-main);
+  --color-element: var(--bg-element);
+  --color-primary: var(--text-main);
+  --color-input: var(--text-input);
+
+  /* Custom design widths
+  --breakpoint-mobile: 375px;
+  --breakpoint-desktop: 1440px; */
+}
+
+/* 3. Set global defaults */
+@layer base {
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    font-size: 14px; /* Default Homepage Items size */
+  }
+}

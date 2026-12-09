@@ -7,13 +7,22 @@ import {
 import MainLayout from "./layouts/MainLayout";
 import HomePage from "./pages/HomePage";
 import DetailsPage from "./pages/DetailsPage";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useContext, createContext } from "react";
 const API_KEY = import.meta.env.VITE_API_KEY;
+import ThemeContext from "./context/ThemeContext";
 
 const App = () => {
   const [countries, setCountries] = useState([]);
   const [filter, setFilter] = useState("");
   const [searchInput, setSearchInput] = useState("");
+  const [theme, setTheme] = useState("light");
+
+  const toggleTheme = () =>
+    setTheme((prev) => (prev === "light" ? "dark" : "light"));
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark");
+  }, [theme]);
 
   const filteredCountries = countries.filter((country) => {
     const matchedRegion =
@@ -79,7 +88,11 @@ const App = () => {
     ),
   );
 
-  return <RouterProvider router={router} />;
+  return (
+    <ThemeContext value={{ theme, toggleTheme }}>
+      <RouterProvider router={router} />
+    </ThemeContext>
+  );
 };
 
 export default App;

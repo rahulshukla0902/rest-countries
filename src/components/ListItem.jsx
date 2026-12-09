@@ -2,7 +2,7 @@ const ListItem = ({ country }) => {
   return (
     <article className="overflow-hidden rounded-md bg-element shadow-md">
       {/* Country Flag */}
-      <div className="h-48 center">
+      <div className="h-48">
         {country.flag.url_png ? (
           <img
             src={country.flag?.url_png}
@@ -10,7 +10,9 @@ const ListItem = ({ country }) => {
             className="h-full w-full object-cover"
           />
         ) : (
-          <p className="items-center">Flag not available</p>
+          <span className="flex justify-center items-center py-20">
+            Flag not available
+          </span>
         )}
       </div>
 

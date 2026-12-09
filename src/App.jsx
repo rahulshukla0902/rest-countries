@@ -83,7 +83,10 @@ const App = () => {
             />
           }
         ></Route>
-        <Route path="/:country" element={<DetailsPage />}></Route>
+        <Route
+          path="/country/:code"
+          element={<DetailsPage countries={countries} />}
+        ></Route>
       </Route>,
     ),
   );

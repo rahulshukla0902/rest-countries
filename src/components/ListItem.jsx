@@ -1,6 +1,17 @@
+import { useNavigate } from "react-router-dom";
+
 const ListItem = ({ country }) => {
+  const navigate = useNavigate();
+
+  const handleNavigate = () => {
+    navigate(`/country/${country.codes.alpha_3}`);
+  };
+
   return (
-    <article className="overflow-hidden rounded-md bg-element shadow-md">
+    <article
+      className="overflow-hidden rounded-md bg-element shadow-md cursor-pointer"
+      onClick={handleNavigate}
+    >
       {/* Country Flag */}
       <div className="h-48">
         {country.flag.url_png ? (
